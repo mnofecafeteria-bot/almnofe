@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>صاج فلافل وشاورما المنوفي</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:
+linear-gradient(rgba(0,0,0,0.92),rgba(0,0,0,0.95)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+.main-header{
+width:100%;
+padding:18px 30px;
+position:sticky;
+top:0;
+z-index:9999;
+background:rgba(10,10,10,0.75);
+backdrop-filter:blur(15px);
+border-bottom:1px solid rgba(255,215,0,0.2);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-size:18px;
+font-weight:700;
+position:relative;
+transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+color:#FFD700;
+text-shadow:0 0 10px #FFD700;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+bottom:-6px;
+right:0;
+width:0;
+height:2px;
+background:#FFD700;
+transition:0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after{
+width:100%;
+}
+
+/* CART TOGGLE */
+.cart-toggle{
+width:60px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(145deg,#FFD700,#b8860b);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+cursor:pointer;
+color:black;
+font-size:24px;
+box-shadow:0 0 25px rgba(255,215,0,0.4);
+transition:0.3s;
+}
+
+.cart-toggle:hover{
+transform:scale(1.1) rotate(5deg);
+box-shadow:0 0 40px rgba(255,215,0,0.7);
+}
+
+#cart-count{
+position:absolute;
+top:-6px;
+right:-6px;
+background:red;
+color:white;
+width:22px;
+height:22px;
+border-radius:50%;
+font-size:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* HERO */
+.hero-section{
+min-height:85vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:50px 20px;
+}
+
+.main-logo{
+width:220px;
+height:220px;
+border-radius:50%;
+border:4px solid #FFD700;
+box-shadow:0 0 35px rgba(255,215,0,0.4);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+.restaurant-name{
+font-size:46px;
+color:#FFD700;
+margin-top:20px;
+text-shadow:0 0 15px rgba(255,215,0,0.5);
+}
+
+.restaurant-tagline{
+color:#ddd;
+margin-top:10px;
+font-size:18px;
+}
+
+/* DIVIDER */
+.divider{
+margin:25px 0;
+font-size:30px;
+color:#FFD700;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+/* SOCIAL */
+.social-buttons-container{
+width:100%;
+max-width:520px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.social-btn{
+background:rgba(20,20,20,0.9);
+padding:16px;
+border-radius:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color: white;
+text-decoration: none;
+border:1px solid rgba(255,215,0,0.15);
+transition:0.3s;
+}
+
+.social-btn:hover{
+transform:translateY(-6px);
+border-color:#FFD700;
+box-shadow:0 0 20px rgba(255,215,0,0.2);
+}
+
+.btn-content {
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.icon {
+font-size: 28px;
+color: #FFD700;
+}
+
+/* MENU */
+.menu-section{
+padding:40px 20px;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+color:#FFD700;
+margin-bottom:30px;
+}
+
+.menu-categories{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+justify-content:center;
+margin-bottom:25px;
+}
+
+.category-btn{
+padding:10px 18px;
+border-radius:20px;
+border:1px solid rgba(255,215,0,0.3);
+background:transparent;
+color:white;
+cursor:pointer;
+transition:0.3s;
+font-weight: bold;
+}
+
+.category-btn:hover,
+.category-btn.active{
+background:#FFD700;
+color:black;
+box-shadow:0 0 15px #FFD700;
+}
+
+.menu-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.menu-card{
+background:rgba(20,20,20,0.95);
+border-radius:20px;
+overflow:hidden;
+border:1px solid rgba(255,215,0,0.1);
+transition:0.3s;
+display: flex;
+flex-direction: column;
+}
+
+.menu-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,215,0,0.2);
+}
+
+.menu-img-box{
+height:200px;
+overflow:hidden;
+}
+
+.menu-img-box img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.4s;
+}
+
+.menu-card:hover img{
+transform:scale(1.08);
+}
+
+.menu-info{
+padding:18px;
+flex-grow: 1;
+display: flex;
+flex-direction: column;
+}
+
+.menu-info h3{
+color:#FFD700;
+margin-bottom:10px;
+}
+
+.menu-info p{
+color:#ccc;
+font-size:14px;
+margin-bottom:15px;
+flex-grow: 1;
+}
+
+.menu-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top: auto;
+}
+
+.price{
+color:#FFD700;
+font-weight:bold;
+}
+
+.order-btn{
+background:linear-gradient(145deg,#FFD700,#b8860b);
+border:none;
+padding:10px 15px;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+color: black;
+}
+
+.order-btn:hover{
+transform:scale(1.08);
+}
+
+/* CART BOX */
+.cart-box{
+position:fixed;
+top:90px;
+left:15px;
+width:340px;
+max-height:500px;
+overflow:auto;
+background:rgba(0,0,0,0.95);
+border:1px solid rgba(255,215,0,0.2);
+border-radius:20px;
+padding:15px;
+backdrop-filter:blur(10px);
+z-index: 10000;
+}
+
+.cart-item{
+background:#111;
+padding:12px;
+border-radius:12px;
+margin-bottom:10px;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.cart-item h4{
+color:#FFD700;
+}
+
+.cart-item p{
+color:#bbb;
+font-size:13px;
+margin-top: 5px;
+}
+
+.cart-item span{
+color:#FFD700;
+font-weight: bold;
+font-size: 14px;
+}
+
+.cart-item button{
+margin-top:10px;
+background:red;
+border:none;
+padding:6px 12px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+}
+
+/* TOTAL */
+.cart-total{
+text-align:center;
+color:#FFD700;
+font-size:20px;
+margin-top:15px;
+font-weight: bold;
+}
+
+/* WHATSAPP */
+.send-order-btn{
+width:100%;
+margin-top:15px;
+padding:14px;
+background:#25D366;
+border:none;
+color:white;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+font-size: 16px;
+}
+
+/* FOOTER */
+.bottom-welcome-box{
+text-align:center;
+padding:50px 20px;
+}
+
+.bottom-welcome-box h2{
+color:#FFD700;
+font-size:30px;
+margin-bottom:10px;
+}
+
+.address-text,.phone-text{
+color:#ccc;
+margin-top: 5px;
+}
+
+/* HIDE */
+.hide{display:none;}
+
+/* MOBILE */
+@media(max-width:768px){
+.restaurant-name{font-size:30px;}
+.cart-box{width:90%;left:5%;top:130px;}
+.nav-links{flex-wrap:wrap;justify-content:center;gap: 15px;}
+.navbar{flex-direction: column; gap: 15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+<nav class="navbar">
+<ul class="nav-links">
+<li><a href="#" class="active" id="home-link">الرئيسية</a></li>
+<li><a href="#" id="menu-link">المنيو</a></li>
+<li><a href="#" id="contact-link">تواصل معنا</a></li>
+</ul>
+<div class="cart-toggle" onclick="toggleCart()">
+<i class="fas fa-shopping-cart"></i>
+<span id="cart-count">0</span>
+</div>
+</nav>
+</header>
+
+<section class="hero-section">
+<img src="logo.jpg" class="main-logo">
+<h1 class="restaurant-name">صاج فلافل وشاورما المنوفي</h1>
+<p class="restaurant-tagline">طعم أصيل... جودة مضمونة | لحم عراقي 100%</p>
+<div class="divider">✦</div>
+<div class="social-buttons-container hide" id="contact-section">
+<a href="https://www.facebook.com/share/18WJj8HVyd/" class="social-btn" target="_blank">
+<div class="btn-content"><i class="fab fa-facebook-f icon"></i><h3>فيسبوك</h3></div>
+</a>
+<a href="https://www.instagram.com/mnofe_cafeteria?utm_source=qr&igsh=" class="social-btn" target="_blank">
+<div class="btn-content"><i class="fab fa-instagram icon"></i><h3>انستغرام</h3></div>
+</a>
+<a href="https://www.tiktok.com/@mnofe_cafeteria?_r=1&_t=ZS-96ZzISuFyuA" class="social-btn" target="_blank">
+<div class="btn-content"><i class="fab fa-tiktok icon"></i><h3>تيك توك</h3></div>
+</a>
+<a href="https://wa.me/9647839050027" class="social-btn" target="_blank">
+<div class="btn-content"><i class="fab fa-whatsapp icon"></i><h3>واتساب الدليفري</h3></div>
+</a>
+</div>
+</section>
+
+<section class="menu-section hide" id="menu-section">
+<h2 class="section-title">المنيو</h2>
+<div class="menu-categories">
+    <button class="category-btn active" onclick="filterMenu('all')">الكل</button>
+    <button class="category-btn" onclick="filterMenu('shawarma')">الشاورما</button>
+    <button class="category-btn" onclick="filterMenu('falafel')">الفلافل</button>
+    <button class="category-btn" onclick="filterMenu('burger')">البركر</button>
+    <button class="category-btn" onclick="filterMenu('sandwiches')">السندويشات</button>
+    <button class="category-btn" onclick="filterMenu('pizza')">البيتزا ولحم بعجين</button>
+    <button class="category-btn" onclick="filterMenu('fries')">الفنكر</button>
+</div>
+
+<div class="menu-container">
+<!-- الشاورما -->
+<div class="menu-card" data-category="shawarma">
+<div class="menu-img-box"><img src="shawrma1.jpg"></div>
+<div class="menu-info">
+<h3>قص دجاج</h3>
+<p>لحم دجاج صافي متبل بأرقى البهارات.</p>
+<div class="menu-footer"><span class="price">1000 د.ع</span><button class="order-btn" onclick="addToCart('قص دجاج','لحم دجاج صافي متبل بأرقى البهارات',1000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="shawarma">
+<div class="menu-img-box"><img src="shawrma.jpg"></div>
+<div class="menu-info">
+<h3>صاج دجاج</h3>
+<p>شاورما دجاج مميزة بخبز الصاج المقرمش.</p>
+<div class="menu-footer"><span class="price">1500 د.ع</span><button class="order-btn" onclick="addToCart('صاج دجاج','شاورما دجاج مميزة بخبز الصاج المقرمش',1500)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="shawarma">
+<div class="menu-img-box"><img src="shawrma2.jpg"></div>
+<div class="menu-info">
+<h3>طبق صاج عربي</h3>
+<p>قطع صاج عربي تقدم مع المقبلات والبطاطس.</p>
+<div class="menu-footer"><span class="price">5000 د.ع</span><button class="order-btn" onclick="addToCart('طبق صاج عربي','قطع صاج عربي تقدم مع المقبلات والبطاطس',5000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="shawarma">
+<div class="menu-img-box"><img src="shawerma.png"></div>
+<div class="menu-info">
+<h3>نفر قص دجاج</h3>
+<p>وجبة نفر قص دجاج كاملة مع ملحقاتها الفاخرة.</p>
+<div class="menu-footer"><span class="price">8000 د.ع</span><button class="order-btn" onclick="addToCart('نفر قص دجاج','وجبة نفر قص دجاج كاملة مع ملحقاتها الفاخرة',8000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="shawarma">
+<div class="menu-img-box"><img src="sharema kelo.png"></div>
+<div class="menu-info">
+<h3>كيلو قص دجاج</h3>
+<p>كيلو كامل من شاورما الدجاج الشهية للعائلات والمناسبات.</p>
+<div class="menu-footer"><span class="price">20000 د.ع</span><button class="order-btn" onclick="addToCart('كيلو قص دجاج','كيلو كامل من شاورما الدجاج الشهية للعائلات والمناسبات',20000)">اطلب</button></div>
+</div>
+</div>
+
+<!-- الفلافل -->
+<div class="menu-card" data-category="falafel">
+<div class="menu-img-box"><img src="Falafel.png"></div>
+<div class="menu-info">
+<h3>لفة فلافل</h3>
+<p>لفة فلافل كلاسيكية طازجة ومقرمشة.</p>
+<div class="menu-footer"><span class="price">1000 د.ع</span><button class="order-btn" onclick="addToCart('لفة فلافل','لفة فلافل كلاسيكية طازجة ومقرمشة',1000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="falafel">
+<div class="menu-img-box"><img src="sajFlafel.png"></div>
+<div class="menu-info">
+<h3>صاج فلافل (لبنانية)</h3>
+<p>فلافل مميزة مجهزة ومحمرة على الطريقة اللبنانية الفاخرة.</p>
+<div class="menu-footer"><span class="price">1500 د.ع</span><button class="order-btn" onclick="addToCart('صاج فلافل لبنانية','فلافل مميزة مجهزة ومحمرة على الطريقة اللبنانية الفاخرة',1500)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="falafel">
+<div class="menu-img-box"><img src="10flafel.jpg"></div>
+<div class="menu-info">
+<h3>10 حبات فلافل</h3>
+<p>10 أقراص فلافل ذهبية ساخنة ومقرمشة.</p>
+<div class="menu-footer"><span class="price">1000 د.ع</span><button class="order-btn" onclick="addToCart('10 حبات فلافل','10 أقراص فلافل ذهبية ساخنة ومقرمشة',1000)">اطلب</button></div>
+</div>
+</div>
+
+<!-- البركر -->
+<div class="menu-card" data-category="burger">
+<div class="menu-img-box"><img src="burgerLBd.jpeg"></div>
+<div class="menu-info">
+<h3>بركر لحم</h3>
+<p>لحم بقري عراقي مشوي بخلطة المنوفي السحرية.</p>
+<div class="menu-footer"><span class="price">2000 د.ع</span><button class="order-btn" onclick="addToCart('بركر لحم','لحم بقري عراقي مشوي بخلطة المنوفي السحرية',2000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="burger">
+<div class="menu-img-box"><img src="burgerDBdon.jpg"></div>
+<div class="menu-info">
+<h3>بركر دجاج</h3>
+<p>صدر دجاج مفروم ومشوي ومقرمش يقدم مع الخضار.</p>
+<div class="menu-footer"><span class="price">2000 د.ع</span><button class="order-btn" onclick="addToCart('بركر دجاج','صدر دجاج مفروم ومشوي ومقرمش يقدم مع الخضار',2000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="burger">
+<div class="menu-img-box"><img src="burgerLB.jpeg"></div>
+<div class="menu-info">
+<h3>بركر لحم بالجبن</h3>
+<p>بركر لحم عراقي مغطى بطبقة غنية من جبنة الشيدر السائحة.</p>
+<div class="menu-footer"><span class="price">2500 د.ع</span><button class="order-btn" onclick="addToCart('بركر لحم بالجبن','بركر لحم عراقي مغطى بطبقة غنية من جبنة الشيدر السائحة',2500)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="burger">
+<div class="menu-img-box"><img src="burgerDB.jpg"></div>
+<div class="menu-info">
+<h3>بركر دجاج بالجبن</h3>
+<p>بركر دجاج شهي مغطى بقطعة من الجبنة الغنية السائحة.</p>
+<div class="menu-footer"><span class="price">2500 د.ع</span><button class="order-btn" onclick="addToCart('بركر دجاج بالجبن','بركر دجاج شهي مغطى بقطعة من الجبنة الغنية السائحة',2500)">اطلب</button></div>
+</div>
+</div>
+
+<!-- السندويشات -->
+<div class="menu-card" data-category="sandwiches">
+<div class="menu-img-box"><img src="zenger.webp"></div>
+<div class="menu-info">
+<h3>زنجر سندويش</h3>
+<p>قطع زنجر دجاج حار ومقرمش مع الصلصة الفاخرة.</p>
+<div class="menu-footer"><span class="price">2000 د.ع</span><button class="order-btn" onclick="addToCart('زنجر سندويش','قطع زنجر دجاج حار ومقرمش مع الصلصة الفاخرة',2000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="sandwiches">
+<div class="menu-img-box"><img src="twester.jpg"></div>
+<div class="menu-info">
+<h3>تويستر سندويش</h3>
+<p>قطع الدجاج المقرمشة الملفوفة بخبز التورتيلا المميز.</p>
+<div class="menu-footer"><span class="price">2000 د.ع</span><button class="order-btn" onclick="addToCart('تويستر سندويش','قطع الدجاج المقرمشة الملفوفة بخبز التورتيلا المميز',2000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="sandwiches">
+<div class="menu-img-box"><img src="rezo.png"></div>
+<div class="menu-info">
+<h3>ريزو صحن مع صلصة</h3>
+<p>أرز الريزو الشهير المزين بقطع الدجاج والصلصة الحارة والغنية.</p>
+<div class="menu-footer"><span class="price">3000 د.ع</span><button class="order-btn" onclick="addToCart('ريزو صحن مع صلصة','أرز الريزو الشهير المزين بقطع الدجاج والصلصة الحارة والغنية',3000)">اطلب</button></div>
+</div>
+</div>
+
+<!-- البيتزا -->
+<div class="menu-card" data-category="pizza">
+<div class="menu-img-box"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500&auto=format&fit=crop"></div>
+<div class="menu-info">
+<h3>بيتزا لحم</h3>
+<p>بيتزا مغطاة باللحم العراقي المفروم وجبنة الموزاريلا الفاخرة.</p>
+<div class="menu-footer"><span class="price">5000 د.ع</span><button class="order-btn" onclick="addToCart('بيتزا لحم','بيتزا مغطاة باللحم العراقي المفروم وجبنة الموزاريلا الفاخرة',5000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="pizza">
+<div class="menu-img-box"><img src="bezzad.webp"></div>
+<div class="menu-info">
+<h3>بيتزا دجاج</h3>
+<p>بيتزا بقطع الدجاج المتبل، الفلفل الأخضر، والجبن السائح.</p>
+<div class="menu-footer"><span class="price">5000 د.ع</span><button class="order-btn" onclick="addToCart('بيتزا دجاج','بيتزا بقطع الدجاج المتبل، الفلفل الأخضر، والجبن السائح',5000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="pizza">
+<div class="menu-img-box"><img src="LahamAginS.jpg"></div>
+<div class="menu-info">
+<h3>لحم بعجين ساده</h3>
+<p>عجين رقيق ومقرمش ومغطى باللحم المتبل على الطريقة الأصلية.</p>
+<div class="menu-footer"><span class="price">2000 د.ع</span><button class="order-btn" onclick="addToCart('لحم بعجين ساده','عجين رقيق ومقرمش ومغطى باللحم المتبل على الطريقة الأصلية',2000)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="pizza">
+<div class="menu-img-box"><img src="LahamAginj.jpg"></div>
+<div class="menu-info">
+<h3>لحم بعجين بالجبن</h3>
+<p>لحم بعجين تراثي شهي مضافاً إليه طبقة غنية من الجبن.</p>
+<div class="menu-footer"><span class="price">2500 د.ع</span><button class="order-btn" onclick="addToCart('لحم بعجين بالجبن','لحم بعجين تراثي شهي مضافاً إليه طبقة غنية من الجبن',2500)">اطلب</button></div>
+</div>
+</div>
+
+<!-- الفنكر -->
+<div class="menu-card" data-category="fries">
+<div class="menu-img-box"><img src="finger sm.jpg"></div>
+<div class="menu-info">
+<h3>كوب فنكر تشيز</h3>
+<p>أصابع البطاطس المقرمشة في كوب مغطاة بصلصة الجبنة الغنية.</p>
+<div class="menu-footer"><span class="price">1500 د.ع</span><button class="order-btn" onclick="addToCart('كوب فنكر تشيز','أصابع البطاطس المقرمشة في كوب مغطاة بصلصة الجبنة الغنية',1500)">اطلب</button></div>
+</div>
+</div>
+<div class="menu-card" data-category="fries">
+<div class="menu-img-box"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=500&auto=format&fit=crop"></div>
+<div class="menu-info">
+<h3>طبق فنكر تشيز</h3>
+<p>طبق عائلي كبير من البطاطس المقلية المقرمشة مع شلال الجبنة السائحة.</p>
+<div class="menu-footer"><span class="price">2500 د.ع</span><button class="order-btn" onclick="addToCart('طبق فنكر تشيز','طبق عائلي كبير من البطاطس المقلية المقرمشة مع شلال الجبنة السائحة',2500)">اطلب</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="cart-box hide" id="cart-box">
+<h2 style="color:#FFD700;text-align:center;">سلة الطلبات 🛒</h2>
+<div id="cart-items"></div>
+<div class="cart-total">المجموع: <span id="total-price">0</span> د.ع</div>
+<button class="send-order-btn" onclick="sendWhatsAppOrder()">ارسال الطلب عبر واتساب</button>
+</div>
+
+<div class="bottom-welcome-box">
+<h2>منتظركم دائماً في الرمادي</h2>
+<p class="address-text">📍 التأميم - القادسية الثانية</p>
+<p class="phone-text">📞 07839050027 | 07839050026</p>
+</div>
+
+<script>
+const homeLink = document.getElementById('home-link');
+const contactLink = document.getElementById('contact-link');
+const menuLink = document.getElementById('menu-link');
+const contactSection = document.getElementById('contact-section');
+const menuSection = document.getElementById('menu-section');
+
+function resetView(){
+contactSection.classList.add('hide');
+menuSection.classList.add('hide');
+homeLink.classList.remove('active');
+contactLink.classList.remove('active');
+menuLink.classList.remove('active');
+}
+
+homeLink.addEventListener('click',function(e){ e.preventDefault(); resetView(); homeLink.classList.add('active'); });
+contactLink.addEventListener('click',function(e){ e.preventDefault(); resetView(); contactSection.classList.remove('hide'); contactLink.classList.add('active'); });
+menuLink.addEventListener('click',function(e){ e.preventDefault(); resetView(); menuSection.classList.remove('hide'); menuLink.classList.add('active'); });
+
+function filterMenu(category) {
+    const buttons = document.querySelectorAll('.category-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    const cards = document.querySelectorAll('.menu-card');
+    cards.forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+
+let cart = [];
+function toggleCart(){ document.getElementById('cart-box').classList.toggle('hide'); }
+function addToCart(name,description,price){ cart.push({name:name,description:description,price:price}); updateCart(); }
+function updateCart(){
+    let cartItems = document.getElementById('cart-items');
+    let totalPrice = document.getElementById('total-price');
+    let cartCount = document.getElementById('cart-count');
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item,index)=>{
+        total += item.price;
+        cartItems.innerHTML += `<div class="cart-item"><h4>${item.name}</h4><p>${item.description}</p><span>${item.price} د.ع</span><br><button onclick="removeItem(${index})">حذف</button></div>`;
+    });
+    totalPrice.innerText = total;
+    cartCount.innerText = cart.length;
+}
+function removeItem(index){ cart.splice(index,1); updateCart(); }
+function sendWhatsAppOrder(){
+    if(cart.length === 0){ alert('السلة فارغة'); return; }
+    let phoneNumber = '9647839050027';
+    let message = '🍔 طلب جديد من المنيو الإلكتروني %0A%0A';
+    let total = 0;
+    cart.forEach((item,index)=>{
+        total += item.price;
+        message += `🔹 ${index + 1}- ${item.name}%0A` + `📄 الوصف: ${item.description}%0A` + `💰 السعر: ${item.price} د.ع%0A%0A`;
+    });
+    message += `🧾 المجموع الكلي: ${total} د.ع`;
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+}
+</script>
+
+</body>
+</html>
